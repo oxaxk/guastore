@@ -3,17 +3,16 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "functions": {
-    "api/product-page/*.mjs": { "includeFiles": "dist/index.html" }
+    "api/product-page/*.mjs": { "includeFiles": "dist/_pages/shell.html" }
   },
   "rewrites": [
-    { "source": "/", "destination": "/_pages/home.html" },
-    { "source": "/index", "destination": "/_pages/home.html" },
+    { "source": "/index", "destination": "/index.html" },
     { "source": "/:page(shop|how-to|about|contact)", "destination": "/_pages/:page.html" },
     { "source": "/shop/product/:sku(the-steel|the-jade)", "destination": "/api/product-page/:sku" },
     { "source": "/shop/:sku(the-steel|the-jade)", "destination": "/api/product-page/:sku" },
     { "source": "/shop/product/the-rose", "destination": "/_pages/the-rose.html" },
     { "source": "/shop/the-rose", "destination": "/_pages/the-rose.html" },
-    { "source": "/((?!api/|assets/|img/|.*\\.).*)", "destination": "/index.html" }
+    { "source": "/((?!api/|assets/|img/|.*\\.).*)", "destination": "/_pages/shell.html" }
   ],
   "headers": [
     {

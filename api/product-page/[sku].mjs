@@ -8,7 +8,7 @@ import { renderPageHead } from '../../server/page-head.mjs';
 export async function receiveProductPage(request, {
   env = process.env,
   readInventory = readLiveInventory,
-  readShell = () => readFile(join(process.cwd(), 'dist/index.html'), 'utf8'),
+  readShell = () => readFile(join(process.cwd(), 'dist/_pages/shell.html'), 'utf8'),
 } = {}) {
   if (request.method !== 'GET' && request.method !== 'HEAD') {
     return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } });

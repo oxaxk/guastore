@@ -14,6 +14,8 @@ for (const args of [['scripts/secret-gate.mjs'], ['node_modules/vite/bin/vite.js
 
 const html = readFileSync('dist/index.html', 'utf8');
 mkdirSync('dist/_pages', { recursive: true });
+writeFileSync('dist/_pages/shell.html', html);
 for (const [canonical, file] of Object.entries(STATIC_CANONICALS)) {
-  writeFileSync(`dist/_pages/${file}.html`, renderPageHead(html, canonical));
+  const output = canonical === '/' ? 'dist/index.html' : `dist/_pages/${file}.html`;
+  writeFileSync(output, renderPageHead(html, canonical));
 }
