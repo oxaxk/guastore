@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { CartProvider } from './context/CartContext';
 import Layout from './components/layout/Layout';
+import PageHead from './components/layout/PageHead';
 import Home from './pages/Home';
 import Shop from './pages/Shop';
 import CategoryPage from './pages/CategoryPage';
@@ -23,6 +24,7 @@ function App() {
   return (
     <CartProvider>
       <BrowserRouter>
+        <PageHead />
         <Layout>
           <Routes>
             <Route path="/" element={<Home />} />

@@ -2,7 +2,19 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "rewrites": [{ "source": "/((?!api/|assets/|img/|.*\\.).*)", "destination": "/index.html" }],
+  "functions": {
+    "api/product-page/*.mjs": { "includeFiles": "dist/index.html" }
+  },
+  "rewrites": [
+    { "source": "/", "destination": "/_pages/home.html" },
+    { "source": "/index", "destination": "/_pages/home.html" },
+    { "source": "/:page(shop|how-to|about|contact)", "destination": "/_pages/:page.html" },
+    { "source": "/shop/product/:sku(the-steel|the-jade)", "destination": "/api/product-page/:sku" },
+    { "source": "/shop/:sku(the-steel|the-jade)", "destination": "/api/product-page/:sku" },
+    { "source": "/shop/product/the-rose", "destination": "/_pages/the-rose.html" },
+    { "source": "/shop/the-rose", "destination": "/_pages/the-rose.html" },
+    { "source": "/((?!api/|assets/|img/|.*\\.).*)", "destination": "/index.html" }
+  ],
   "headers": [
     {
       "source": "/(.*)",
