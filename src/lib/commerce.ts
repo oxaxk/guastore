@@ -1,10 +1,11 @@
 import { PRODUCTS } from './catalogue.mjs';
+import { FREE_SHIPPING_STONE_COUNT, SHIPPING_DE_CENTS } from './shipping-terms.mjs';
+
+export { FREE_SHIPPING_STONE_COUNT, SHIPPING_DE_CENTS };
 
 /** Shared local catalogue / Germany shipping policy. Amounts are calculated in cents. */
 export const STEEL_PRICE_CENTS = PRODUCTS['the-steel'].unitAmount;
 export const JADE_PRICE_CENTS = PRODUCTS['the-jade'].unitAmount;
-export const SHIPPING_DE_CENTS = 199;
-export const FREE_SHIPPING_STONE_COUNT = 2;
 export const SHIPPING_DE_COPY = '1,99 € Versand in Deutschland · ab 2 Steinen versandkostenfrei';
 export const KLEINUNTERNEHMER_COPY = 'Umsatzsteuerbefreit nach § 19 UStG (Kleinunternehmerregelung); Umsatzsteuer wird nicht ausgewiesen.';
 

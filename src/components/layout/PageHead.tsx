@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { SHOP_ORIGIN, STRUCTURED_DATA_ID, canonicalPath, productStructuredData } from '../../lib/seo.mjs';
+import { SHOP_ORIGIN, STRUCTURED_DATA_ID, canonicalPath, merchantPolicyStructuredData, productStructuredData } from '../../lib/seo.mjs';
 
 export default function PageHead() {
   const { pathname } = useLocation();
@@ -20,12 +20,12 @@ export default function PageHead() {
     link.href = href;
     document.head.append(link);
 
-    const product = productStructuredData(path.split('/').pop(), undefined);
-    if (product) {
+    const data = productStructuredData(path.split('/').pop(), undefined) ?? merchantPolicyStructuredData(path);
+    if (data) {
       const script = document.createElement('script');
       script.id = STRUCTURED_DATA_ID;
       script.type = 'application/ld+json';
-      script.textContent = JSON.stringify(product);
+      script.textContent = JSON.stringify(data);
       document.head.append(script);
     }
   }, [pathname]);
