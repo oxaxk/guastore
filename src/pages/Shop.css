@@ -1,21 +1,27 @@
-.shop-page { padding: var(--space-12) 0; }
-.shop-page__header { text-align: center; margin-bottom: var(--space-10); }
-.shop-page__header h1 { font-family: var(--font-heading); font-size: var(--text-5xl); margin-bottom: var(--space-4); }
-.shop-page__header p { color: var(--color-text-secondary); font-size: var(--text-lg); }
-.shop-page__filters { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-8); flex-wrap: wrap; gap: var(--space-4); }
-.shop-page__chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-.chip { padding: var(--space-2) var(--space-4); font-size: var(--text-sm); border: 1px solid var(--color-border); border-radius: var(--radius-full); background: var(--color-surface); transition: all var(--transition-fast); }
-.chip:hover, .chip--active { background: var(--color-sage); color: var(--color-white); border-color: var(--color-sage); }
-.shop-page__sort { width: auto; min-width: 180px; }
-.shop-page__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-6); }
-@media (max-width: 1024px) { .shop-page__grid { grid-template-columns: repeat(3, 1fr); } }
-@media (max-width: 768px) {
-  .shop-page { padding: var(--space-10) 0; }
-  .shop-page__header { margin-bottom: var(--space-8); }
-  .shop-page__header h1 { font-size: var(--text-4xl); }
-  .shop-page__filters { flex-direction: column; align-items: stretch; }
-  .shop-page__chips { justify-content: center; }
-  .shop-page__sort { width: 100%; min-width: 0; }
-  .shop-page__grid { grid-template-columns: repeat(2, 1fr); gap: var(--space-4); }
+.shop-page { padding: clamp(24px, 5vw, 72px) 0; background: #fff; color: #1d211e; }
+.shop-page .container { max-width: 1170px; }
+.shop-page__header { margin-bottom: 24px; }
+.shop-page__header h1 { font: 400 clamp(2.65rem, 6vw, 5rem)/1.04 Georgia, serif; letter-spacing: -.05em; }
+.shop-page__header p { color: #505851; font-size: .9375rem; line-height: 1.55; margin-top: 6px; max-width: 68ch; }
+.shop-page__filters { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+.shop-page__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.shop-page .chip { min-height: 44px; padding: 8px 14px; font-size: .875rem; border: 1px solid #ced5ce; border-radius: 3px; background: #fff; }
+.shop-page .chip:hover, .shop-page .chip--active { background: #1d211e; color: #fff; border-color: #1d211e; }
+.shop-page__sort { min-height: 44px; width: auto; }
+.shop-page__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 3vw, 30px); }
+.shop-page .product-card { border-radius: 3px; border-color: #daded9; box-shadow: none; }
+.shop-page .product-card__image-wrapper { background: #eef0f1; }
+.shop-page .product-card:has(a[href$="/the-jade"]) .product-card__image-wrapper { background: #edf2eb; }
+.shop-page .product-card__image { object-fit: contain; padding: clamp(14px, 4vw, 45px); }
+.shop-page .product-card__title { font-family: Georgia, serif; font-weight: 400; }
+.shop-page .product-card__description { color: #505851; }
+.shop-page .product-card__actions .btn { border-radius: 3px; font-size: .875rem; box-shadow: none; }
+.shop-page .product-card__actions .btn--primary:not(:disabled) { background: #1d211e; color: #fff; }
+.shop-page .product-card__actions .btn--primary:not(:disabled):hover { background: #383f39; }
+@media (max-width: 600px) {
+  .shop-page .container { padding-inline: 18px; }
+  .shop-page__filters { align-items: start; }
+  .shop-page .product-card__content { padding: 10px 10px 12px; }
+  .shop-page .product-card__actions { padding: 0 8px 8px; }
+  .shop-page .product-card__actions .btn { padding-inline: 6px; }
 }
-@media (max-width: 480px) { .shop-page__grid { grid-template-columns: 1fr; } }.shop-page{background:#faf8f5}.shop-page__header{max-width:750px;margin-inline:auto}.shop-page__header p{line-height:1.65}.shop-page__chips .chip{min-height:44px}.shop-page__grid{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:767px){.shop-page__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.shop-page__grid{grid-template-columns:1fr}}

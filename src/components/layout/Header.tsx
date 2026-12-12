@@ -59,6 +59,14 @@ export default function Header() {
           </Link>
         </div>
 
+        <nav className="header__nav header__store-nav" aria-label="Shop-Navigation">
+          {navLinks.filter(link => link.path !== '/').map(link => (
+            <Link key={link.path} to={link.path} aria-current={location.pathname === link.path ? 'page' : undefined}>
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+
         <div className="header__actions">
           <button
             className="header__cart-btn"

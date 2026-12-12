@@ -10,17 +10,14 @@ export default function Shop() {
 
   const withCardOverrides = (product: any) => {
     const titleLc = String(product?.title ?? '').toLowerCase();
-    const isSteel = product?.handle === 'the-steel' || titleLc.includes('edelstahl') || titleLc.includes('the steel');
     const isJade = product?.handle === 'the-jade' || titleLc.includes('xiu jade');
     const isRose = titleLc.includes('rosenquarz') || titleLc.includes('rose') || titleLc.includes('rosa');
 
-    const imageOverride = isSteel
-      ? '/img/steel/the-steel-jade-aligned.png'
-      : isJade
-        ? '/img/guagreen.png'
-        : isRose
-          ? '/img/guarosa.png'
-          : undefined;
+    const imageOverride = isJade
+      ? '/img/guagreen.png'
+      : isRose
+        ? '/img/guarosa.png'
+        : undefined;
 
     const priceOverride = cataloguePrice(product.handle, product.price);
     const compareAtOverride = undefined;
@@ -85,8 +82,8 @@ export default function Shop() {
     <div className="shop-page">
       <div className="container">
         <div className="shop-page__header">
-          <h1>Shop</h1>
-          <p>Entdecke unsere hochwertigen Gua Sha Tools und Selfcare Produkte</p>
+          <h1>Gua Sha shoppen</h1>
+
           <p>{SHIPPING_DE_COPY}</p>
           <p>Alle angegebenen Preise sind Endpreise. {KLEINUNTERNEHMER_COPY}</p>
         </div>
@@ -98,7 +95,7 @@ export default function Shop() {
               <button key={c.handle} className={`chip ${activeFilter === c.handle ? 'chip--active' : ''}`} onClick={() => setActiveFilter(c.handle)}>{c.title}</button>
             ))}
           </div>
-          <select className="input shop-page__sort" value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
+          <select className="input shop-page__sort" aria-label="Produkte sortieren" value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
             <option value="popular">Beliebtheit</option>
             <option value="new">Neueste</option>
             <option value="price-asc">Preis aufsteigend</option>
